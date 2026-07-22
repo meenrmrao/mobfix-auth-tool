@@ -1,0 +1,182 @@
+:root {
+  --bg-deep: #06090f;
+  --bg-panel: rgba(18, 24, 38, 0.65);
+  --neon: #00d4ff;
+  --neon-glow: rgba(0, 212, 255, 0.45);
+  --green: #17e08b;
+  --red: #ff4d6d;
+  --amber: #ffb020;
+  --text-main: #e8f1ff;
+  --text-dim: #8ea0c0;
+  --border-glass: rgba(255, 255, 255, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(0, 150, 255, 0.15), transparent 40%),
+    radial-gradient(circle at 85% 90%, rgba(120, 0, 255, 0.12), transparent 45%),
+    var(--bg-deep);
+  color: var(--text-main);
+  min-height: 100vh;
+}
+
+.app-shell { display: flex; min-height: 100vh; }
+
+/* Sidebar */
+.sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background: rgba(10, 14, 24, 0.85);
+  backdrop-filter: blur(18px);
+  border-right: 1px solid var(--border-glass);
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.brand { display: flex; align-items: center; gap: .75rem; padding: 0 .5rem 1.5rem; }
+.brand-icon {
+  width: 42px; height: 42px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--neon), #7b2ff7);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; color: #041018;
+  box-shadow: 0 0 20px var(--neon-glow);
+}
+.brand-title { font-weight: 800; letter-spacing: .5px; font-size: 1.05rem; }
+.brand-sub { font-size: .68rem; color: var(--text-dim); letter-spacing: 1px; }
+
+.nav-menu { gap: .3rem; flex: 1; }
+.nav-menu .nav-link {
+  color: var(--text-dim);
+  border-radius: 10px;
+  padding: .65rem .9rem;
+  font-size: .9rem;
+  font-weight: 500;
+  display: flex; align-items: center; gap: .65rem;
+  transition: all .15s ease;
+}
+.nav-menu .nav-link i { font-size: 1rem; width: 18px; text-align: center; }
+.nav-menu .nav-link:hover { background: rgba(0, 212, 255, 0.08); color: var(--text-main); }
+.nav-menu .nav-link.active {
+  background: linear-gradient(90deg, rgba(0,212,255,.18), rgba(0,212,255,.02));
+  color: var(--neon);
+  box-shadow: inset 3px 0 0 var(--neon);
+}
+.sidebar-footer { padding-top: 1rem; border-top: 1px solid var(--border-glass); }
+
+/* Main area */
+.main-area { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.topbar {
+  height: 64px; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 1.5rem; border-bottom: 1px solid var(--border-glass);
+  background: rgba(10, 14, 24, 0.5); backdrop-filter: blur(10px);
+  position: sticky; top: 0; z-index: 20;
+}
+.topbar-title { font-weight: 700; font-size: 1.1rem; }
+.topbar-user { color: var(--text-dim); font-size: .9rem; }
+.content { padding: 1.75rem; flex: 1; }
+
+/* Glass card */
+.glass-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-glass);
+  border-radius: 16px;
+  backdrop-filter: blur(16px);
+  padding: 1.5rem;
+  box-shadow: 0 8px 32px rgba(0,0,0,.35);
+}
+
+.btn-glass {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--border-glass);
+  color: var(--text-main);
+}
+.btn-glass:hover { background: rgba(0,212,255,.15); color: var(--neon); }
+
+.btn-neon {
+  background: linear-gradient(135deg, var(--neon), #7b2ff7);
+  border: none; color: #041018; font-weight: 700;
+  box-shadow: 0 0 18px var(--neon-glow);
+}
+.btn-neon:hover { color: #041018; filter: brightness(1.1); }
+
+/* Stat cards */
+.stat-card {
+  border-radius: 16px;
+  padding: 1.25rem;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-glass);
+  backdrop-filter: blur(16px);
+  position: relative;
+  overflow: hidden;
+}
+.stat-card .stat-icon {
+  width: 46px; height: 46px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; margin-bottom: .75rem;
+}
+.stat-card .stat-value { font-size: 1.75rem; font-weight: 800; }
+.stat-card .stat-label { color: var(--text-dim); font-size: .82rem; }
+
+.icon-blue { background: rgba(0,212,255,.15); color: var(--neon); }
+.icon-green { background: rgba(23,224,139,.15); color: var(--green); }
+.icon-red { background: rgba(255,77,109,.15); color: var(--red); }
+.icon-amber { background: rgba(255,176,32,.15); color: var(--amber); }
+
+/* Server card */
+.server-card {
+  border-radius: 16px; padding: 1.25rem;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-glass);
+  backdrop-filter: blur(16px);
+  margin-bottom: 1rem;
+}
+.status-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+.dot-online { background: var(--green); box-shadow: 0 0 10px var(--green); }
+.dot-offline { background: var(--red); box-shadow: 0 0 10px var(--red); }
+.dot-maintenance { background: var(--amber); box-shadow: 0 0 10px var(--amber); }
+
+.form-control, .form-select {
+  background: rgba(255,255,255,.04); border: 1px solid var(--border-glass); color: var(--text-main);
+}
+.form-control:focus, .form-select:focus {
+  background: rgba(255,255,255,.06); color: var(--text-main); border-color: var(--neon);
+  box-shadow: 0 0 0 .2rem var(--neon-glow);
+}
+.form-control::placeholder { color: var(--text-dim); }
+label { color: var(--text-dim); font-size: .85rem; font-weight: 500; margin-bottom: .3rem; }
+
+.form-check-input:checked { background-color: var(--neon); border-color: var(--neon); }
+
+.table { color: var(--text-main); }
+.table > :not(caption) > * > * { background: transparent; border-color: var(--border-glass); }
+
+/* Login page */
+.login-wrap {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  padding: 1.5rem;
+}
+.login-card {
+  width: 100%; max-width: 420px;
+  background: var(--bg-panel); border: 1px solid var(--border-glass);
+  border-radius: 20px; padding: 2.5rem; backdrop-filter: blur(20px);
+  box-shadow: 0 20px 60px rgba(0,0,0,.5), 0 0 40px rgba(0,212,255,.08);
+}
+.login-logo {
+  width: 64px; height: 64px; border-radius: 16px; margin: 0 auto 1rem;
+  background: linear-gradient(135deg, var(--neon), #7b2ff7);
+  display: flex; align-items: center; justify-content: center; font-size: 1.8rem; color: #041018;
+  box-shadow: 0 0 30px var(--neon-glow);
+}
+
+@media (max-width: 992px) {
+  .sidebar { position: fixed; left: -280px; z-index: 40; transition: left .25s ease; }
+  .sidebar.open { left: 0; }
+}

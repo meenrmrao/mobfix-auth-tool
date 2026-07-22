@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Download Manager{% endblock %}
+{% block header %}Download Manager{% endblock %}
+{% block content %}
+
+<div class="glass-card" style="max-width: 620px;">
+  <h6 class="fw-bold mb-3"><i class="bi bi-cloud-arrow-down-fill me-2"></i>Download Settings</h6>
+  <form method="post" action="/downloads/save">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div class="mb-2">
+      <label>Download URL</label>
+      <input type="url" name="download_url" value="{{ download.download_url if download else '' }}" class="form-control">
+    </div>
+    <div class="mb-2">
+      <label>Version</label>
+      <input type="text" name="version" value="{{ download.version if download else '' }}" class="form-control">
+    </div>
+    <div class="mb-2">
+      <label>Release Date</label>
+      <input type="text" name="release_date" value="{{ download.release_date if download else '' }}" class="form-control" placeholder="YYYY-MM-DD">
+    </div>
+    <div class="mb-3">
+      <label>Release Notes</label>
+      <textarea name="release_notes" class="form-control" rows="4">{{ download.release_notes if download else '' }}</textarea>
+    </div>
+    <button type="submit" class="btn btn-neon">Save Changes</button>
+  </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,29 @@
+version: "3.9"
+
+# Only ONE service now. The Telegram bot runs INSIDE the FastAPI process
+# (see backend/main.py -> lifespan()), started with initialize()/start()/
+# updater.start_polling() when the app boots, and stopped cleanly on shutdown.
+#
+# Do NOT add a second service that runs `python -m bot.bot` alongside this
+# one - two pollers using the same BOT_TOKEN at the same time will cause
+# Telegram to reject both with a 409 "Conflict: terminated by other
+# getUpdates request" error. `python -m bot.bot` (bot/bot.py's own
+# run_polling()) is still there for local/standalone debugging only - run
+# it by itself, never at the same time as this container.
+
+services:
+  web:
+    build: .
+    container_name: mobfix-web
+    command: uvicorn backend.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    env_file: .env
+    volumes:
+      - mobfix-data:/app/data
+    environment:
+      - DATABASE_URL=sqlite:////app/data/mobfix.db
+    restart: unless-stopped
+
+volumes:
+  mobfix-data:

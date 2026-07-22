@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Logs{% endblock %}
+{% block header %}System Logs{% endblock %}
+{% block content %}
+
+<div class="glass-card">
+  <form method="get" action="/logs" class="d-flex mb-3 gap-2">
+    <select name="category" class="form-select" style="max-width:220px;" onchange="this.form.submit()">
+      <option value="" {% if not category %}selected{% endif %}>All Categories</option>
+      {% for c in ["login","logout","status","broadcast","announcement","group","error"] %}
+        <option value="{{ c }}" {% if category==c %}selected{% endif %}>{{ c|capitalize }}</option>
+      {% endfor %}
+    </select>
+  </form>
+
+  <div class="table-responsive">
+    <table class="table table-sm align-middle">
+      <thead><tr><th>Category</th><th>Message</th><th>Time</th></tr></thead>
+      <tbody>
+      {% for log in logs %}
+        <tr>
+          <td><span class="badge bg-info-subtle text-info">{{ log.category }}</span></td>
+          <td class="small">{{ log.message }}</td>
+          <td class="small text-secondary">{{ log.created_at.strftime("%Y-%m-%d %H:%M:%S") }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="3" class="text-secondary small">No logs found.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <nav>
+    <ul class="pagination pagination-sm justify-content-center mt-3">
+      {% for p in range(1, total_pages + 1) %}
+        <li class="page-item {% if p==page %}active{% endif %}">
+          <a class="page-link" href="/logs?category={{ category }}&page={{ p }}">{{ p }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+  </nav>
+</div>
+
+{% endblock %}

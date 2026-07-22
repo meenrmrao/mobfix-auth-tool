@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Announcements{% endblock %}
+{% block header %}Announcement Manager{% endblock %}
+{% block content %}
+
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="glass-card">
+      <h6 class="fw-bold mb-3"><i class="bi bi-megaphone-fill me-2"></i>New Announcement</h6>
+      <form method="post" action="/announcements/send">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="mb-2">
+          <label>Title</label>
+          <input type="text" name="title" class="form-control" required>
+        </div>
+        <div class="mb-2">
+          <label>Message</label>
+          <textarea name="message" class="form-control" rows="4" required></textarea>
+        </div>
+        <div class="mb-2">
+          <label>Button Text</label>
+          <input type="text" name="button_text" class="form-control" placeholder="Optional">
+        </div>
+        <div class="mb-2">
+          <label>Button URL</label>
+          <input type="url" name="button_url" class="form-control" placeholder="https://...">
+        </div>
+        <div class="mb-3">
+          <label>Image URL</label>
+          <input type="url" name="image_url" class="form-control" placeholder="Optional image link">
+        </div>
+        <button type="submit" class="btn btn-neon w-100"><i class="bi bi-send-fill me-1"></i> Send to All Groups</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="glass-card">
+      <h6 class="fw-bold mb-3"><i class="bi bi-clock-history me-2"></i>Announcement History</h6>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+          <thead><tr><th>Title</th><th>Sent To</th><th>Date</th></tr></thead>
+          <tbody>
+          {% for a in history %}
+            <tr>
+              <td>{{ a.title }}</td>
+              <td>{{ a.sent_to_groups }} groups</td>
+              <td class="small text-secondary">{{ a.sent_at.strftime("%Y-%m-%d %H:%M") }}</td>
+            </tr>
+          {% else %}
+            <tr><td colspan="3" class="text-secondary small">No announcements sent yet.</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

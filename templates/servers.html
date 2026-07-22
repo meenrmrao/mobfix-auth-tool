@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Server Manager{% endblock %}
+{% block header %}Server Manager{% endblock %}
+{% block content %}
+
+<div class="row g-3">
+  {% for s in servers %}
+  <div class="col-lg-6">
+    <div class="server-card">
+      <form method="post" action="/servers/{{ s.id }}/save">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <div class="d-flex align-items-center">
+            <span class="status-dot {% if s.is_maintenance %}dot-maintenance{% elif s.is_online %}dot-online{% else %}dot-offline{% endif %}"></span>
+            <input type="text" name="name" value="{{ s.name }}" class="form-control form-control-sm fw-bold" style="width:auto; min-width:220px; background:transparent; border:none; padding-left:4px;">
+          </div>
+          <input type="color" name="color" value="{{ s.color }}" class="form-control form-control-color" style="width:38px; height:32px;">
+        </div>
+
+        <div class="row g-2 mb-2">
+          <div class="col-6">
+            <div class="form-check form-switch">
+              <input class="form-check-input" type="checkbox" name="is_online" role="switch" {% if s.is_online %}checked{% endif %}>
+              <label class="form-check-label small">Online</label>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="form-check form-switch">
+              <input class="form-check-input" type="checkbox" name="is_maintenance" role="switch" {% if s.is_maintenance %}checked{% endif %}>
+              <label class="form-check-label small">Maintenance</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-2">
+          <label>Custom Message</label>
+          <input type="text" name="custom_message" value="{{ s.custom_message or '' }}" class="form-control form-control-sm" placeholder="Optional message shown to users">
+        </div>
+
+        <div class="mb-3">
+          <label>Description</label>
+          <textarea name="description" class="form-control form-control-sm" rows="2">{{ s.description or '' }}</textarea>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center">
+          <span class="small text-secondary">Updated: {{ s.updated_at.strftime("%Y-%m-%d %H:%M") if s.updated_at else "-" }}</span>
+          <div class="d-flex gap-2">
+            <button type="submit" formaction="/servers/{{ s.id }}/reset" class="btn btn-glass btn-sm">Reset</button>
+            <button type="submit" class="btn btn-neon btn-sm">Save</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+{% endblock %}

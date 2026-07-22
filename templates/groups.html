@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Group Manager{% endblock %}
+{% block header %}Group Manager{% endblock %}
+{% block content %}
+
+<div class="glass-card">
+  <form method="get" action="/groups" class="d-flex mb-3 gap-2">
+    <input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Search groups by name...">
+    <button class="btn btn-glass"><i class="bi bi-search"></i></button>
+  </form>
+
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead><tr><th>Group Name</th><th>Group ID</th><th>Members</th><th>Added</th><th></th></tr></thead>
+      <tbody>
+      {% for g in groups %}
+        <tr>
+          <td>{{ g.title or "Untitled Group" }}</td>
+          <td class="small text-secondary">{{ g.chat_id }}</td>
+          <td>{{ g.member_count }}</td>
+          <td class="small text-secondary">{{ g.added_at.strftime("%Y-%m-%d") }}</td>
+          <td class="text-end">
+            <form method="post" action="/groups/{{ g.id }}/remove" onsubmit="return confirm('Remove this group?');">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+              <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash3"></i></button>
+            </form>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="5" class="text-secondary small">No groups found.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}
